@@ -1,0 +1,76 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.5.2 Chrome/142.0.7444.265 Electron/39.6.1 Safari/537.36" version="29.5.2">
+  <diagram name="DFD AS-IS — Процесс медицинской карты" id="0">
+    <mxGraphModel dx="1234" dy="804" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="patient" parent="1" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Пациент" vertex="1">
+          <mxGeometry height="60" width="200" x="40" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="doctor" parent="1" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Медицинский специалист" vertex="1">
+          <mxGeometry height="60" width="200" x="40" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="lab" parent="1" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Лаборатория анализов" vertex="1">
+          <mxGeometry height="60" width="200" x="40" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="П1&#xa;Приём пациента" vertex="1">
+          <mxGeometry height="70" width="240" x="320" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="П2&#xa;Создание / обновление медкарты" vertex="1">
+          <mxGeometry height="70" width="300" x="827" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="П3&#xa;Сканирование медкарты" vertex="1">
+          <mxGeometry height="70" width="260" x="590" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="p5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="П4&lt;br&gt;Получение результатов анализов" vertex="1">
+          <mxGeometry height="70" width="340" x="320" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="hd1" parent="1" style="shape=datastore;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="ХД1&#xa;Бумажные медкарты" vertex="1">
+          <mxGeometry height="60" width="260" x="697" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="hd2" parent="1" style="shape=datastore;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="ХД2&#xa;Сканы медкарт&#xa;FileServer" vertex="1">
+          <mxGeometry height="60" width="300" x="330" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="hd3" parent="1" style="shape=datastore;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="ХД3&#xa;Word-документы&#xa;FileServer" vertex="1">
+          <mxGeometry height="60" width="300" x="900" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="hd4" parent="1" style="shape=datastore;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="ХД4&#xa;Результаты анализов" vertex="1">
+          <mxGeometry height="60" width="300" x="810" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="hd5" parent="1" style="shape=datastore;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="ХД5&#xa;Email-архив" vertex="1">
+          <mxGeometry height="60" width="300" x="30" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="1" source="patient" style="endArrow=classic;html=1;" target="p1" value="Жалобы, анамнез (устно)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="1" source="p1" style="endArrow=classic;html=1;" target="p2" value="Медицинские данные">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="1" source="p2" style="endArrow=classic;html=1;" target="hd1" value="Бумажная карта">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="1" source="hd1" style="endArrow=classic;html=1;" target="p3" value="Передача на сканирование">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" edge="1" parent="1" source="p3" style="endArrow=classic;html=1;" target="hd2" value="Скан PDF/JPG">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6" edge="1" parent="1" source="p2" style="endArrow=classic;html=1;" target="hd3" value="Word-документ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f7" edge="1" parent="1" source="lab" style="endArrow=classic;html=1;" target="p5" value="Результаты анализов">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f8" edge="1" parent="1" source="p5" style="endArrow=classic;html=1;" target="hd4" value="Скан анализов">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f9" edge="1" parent="1" source="lab" style="endArrow=classic;html=1;" target="hd5" value="Email с анализами">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f10" edge="1" parent="1" source="hd2" style="endArrow=classic;html=1;" target="doctor" value="Чтение всех медданных">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
