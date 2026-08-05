@@ -1,0 +1,55 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.5.2 Chrome/142.0.7444.265 Electron/39.6.1 Safari/537.36" version="29.5.2">
+  <diagram name="DFD AS-IS — Процесс записи пациента" id="yqdieH3Bl0XiX9timiO8">
+    <mxGraphModel dx="1234" dy="804" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="patient" parent="1" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Пациент&#xa;(Источник ПДн)" vertex="1">
+          <mxGeometry height="80" width="180" x="40" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="receptionist" parent="1" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Сотрудник ресепшена" vertex="1">
+          <mxGeometry height="80" width="180" x="40" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="П1&#xa;Приём заявки от пациента" vertex="1">
+          <mxGeometry height="80" width="220" x="300" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="П2&#xa;Ручной ввод данных в Excel" vertex="1">
+          <mxGeometry height="80" width="260" x="600" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="П3&#xa;Сохранение файла на общий диск" vertex="1">
+          <mxGeometry height="80" width="300" x="950" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="hd1" parent="1" style="shape=datastore;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="ХД1&#xa;Excel — Журнал записей" vertex="1">
+          <mxGeometry height="70" width="260" x="600" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="hd2" parent="1" style="shape=datastore;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="ХД2&#xa;Файловый сервер&#xa;(Windows Server)" vertex="1">
+          <mxGeometry height="70" width="300" x="950" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="hd3" parent="1" style="shape=datastore;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="ХД3&#xa;Локальные копии на ПК" vertex="1">
+          <mxGeometry height="70" width="300" x="950" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="1" source="patient" style="endArrow=classic;html=1;" target="p1" value="ПДн пациента&#xa;(незашифровано)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="1" source="p1" style="endArrow=classic;html=1;" target="p2" value="Данные для записи&#xa;(без защиты)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="1" source="p2" style="endArrow=classic;html=1;" target="hd1" value="Запись в Excel&#xa;plain text / SMB">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="1" source="hd1" style="endArrow=classic;html=1;" target="p3" value="Сохранение файла&#xa;SMB (незашифр.)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" edge="1" parent="1" source="p3" style="endArrow=classic;html=1;" target="hd2" value="Excel-файл со всеми ПДн">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6" edge="1" parent="1" source="hd2" style="endArrow=classic;html=1;" target="hd3" value="Автокэширование&#xa;без контроля">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f7" edge="1" parent="1" source="hd2" style="endArrow=classic;html=1;" target="receptionist" value="Чтение данных&#xa;(избыточный доступ)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
